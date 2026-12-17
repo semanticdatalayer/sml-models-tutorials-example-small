@@ -1,9 +1,9 @@
 # Small SML example
 
-**Read this first. Load the whole folder before writing SML. Every common construct appears once.**
+A compact SML model with every common construct once. Start here to learn SML.
 
 One model, `Retail Sales`, over three TPC-DS facts: `store_sales`, `store_returns`, `inventory`. SML version 1.8.
-Comments in the files mark rules that the YAML does not show, and mistakes that `sml-cli validate` does not catch.
+Comments in the files explain choices the YAML does not show.
 
 ## Feature index
 
