@@ -1,0 +1,58 @@
+unique_name: Customer Dimension
+object_type: dimension
+label: Customer Dimension
+description: Retail customers. One member per customer, labeled by full name, with embedded relationships to the customer's current address and household demographics.
+
+hierarchies:
+  - unique_name: Customer Hierarchy
+    label: Customer Hierarchy
+    description: Flat customer list.
+    folder: Customer Attributes
+    filter_empty: "no"  # "no" also lists members with no fact rows; "yes" hides them
+    levels:
+      - unique_name: Customer
+
+level_attributes:
+  - unique_name: Customer
+    label: Customer
+    description: Customer leaf, labeled by full name.
+    dataset: customer
+    is_unique_key: true
+    key_columns:
+      - c_customer_sk
+    name_column: customer_full_name
+    sort_column: c_last_name
+    custom_empty_member:
+      key:
+        - "0"
+      name: Unknown Customer
+      sort_name: zzz Unknown Customer
+
+# Embedded relationship: reaches another dimension through this one, so facts need no join of their
+# own to Customer Address or Household Demographics.
+# Do not set role_play on a fact's join to this dimension. The prefix also renames everything reached
+# through these ([Bill State]), so the plain Customer Address stops joining the fact: sales by State
+# return NULL with an unrelated-dimensions warning.
+relationships:
+  - unique_name: Customer_CustomerAddress_Current
+    from:
+      dataset: customer
+      hierarchy: Customer Hierarchy
+      level: Customer
+      join_columns:
+        - c_current_addr_sk
+    to:
+      dimension: Customer Address
+      level: Address
+    type: embedded
+  - unique_name: Customer_HouseholdDemographics_Current
+    from:
+      dataset: customer
+      hierarchy: Customer Hierarchy
+      level: Customer
+      join_columns:
+        - c_current_hdemo_sk
+    to:
+      dimension: Household Demographics
+      level: Household
+    type: embedded

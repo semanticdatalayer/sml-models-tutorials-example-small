@@ -1,0 +1,26 @@
+unique_name: customer
+object_type: dataset
+label: customer
+connection_id: Connection - TPCDS
+table: customer
+
+# Declare only the columns the model uses.
+columns:
+  - name: c_customer_sk
+    data_type: int
+  - name: c_first_name
+    data_type: string
+  - name: c_last_name
+    data_type: string
+  - name: c_current_addr_sk
+    data_type: int
+  - name: c_current_hdemo_sk
+    data_type: int
+  # Derived column: `sql:` is the generic form, `dialects:` overrides it per warehouse. The
+  # Snowflake form quotes identifiers because these tables have lower-case column names.
+  - name: customer_full_name
+    data_type: string
+    sql: "COALESCE(c_first_name, '') || ' ' || COALESCE(c_last_name, '')"
+    dialects:
+      - dialect: Snowflake
+        sql: "COALESCE(\"c_first_name\", '') || ' ' || COALESCE(\"c_last_name\", '')"

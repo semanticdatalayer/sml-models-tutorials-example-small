@@ -1,0 +1,31 @@
+unique_name: security_users
+object_type: dataset
+label: security_users
+description: User- and group-to-store entitlements used by row security.
+connection_id: Connection - TPCDS
+# Query dataset: `sql:` replaces `table:`.
+# Replace example_user with a real engine login before deploying. A user or group with no row
+# here gets NULL from every secured query, not an error.
+sql: "SELECT 'example_user' AS username, 'admins' AS group_name, 1 AS store_sk
+  UNION ALL SELECT 'example_user', 'admins', 2
+  UNION ALL SELECT 'all_users', 'everyone', 1
+  UNION ALL SELECT 'all_users', 'everyone', 2"
+dialects:
+  - dialect: Snowflake
+    # Quote the output aliases so they match the column names below.
+    sql: |-
+      SELECT 'example_user' AS "username", 'admins' AS "group_name", 1 AS "store_sk"
+      UNION ALL SELECT 'example_user', 'admins', 2
+      UNION ALL SELECT 'all_users', 'everyone', 1
+      UNION ALL SELECT 'all_users', 'everyone', 2
+# Optional, off by default, and only for `sql:` datasets: lets the engine store the query result
+# as an aggregate table.
+qds_materialization: true
+
+columns:
+  - name: username
+    data_type: string
+  - name: group_name
+    data_type: string
+  - name: store_sk
+    data_type: int

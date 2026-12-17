@@ -1,0 +1,70 @@
+unique_name: Product
+object_type: dimension
+label: Product
+description: Product catalog. One member per item version, with Item ID as the durable business key.
+
+hierarchies:
+  - unique_name: Product Hierarchy
+    label: Product Hierarchy
+    description: Category, class, and product drill path.
+    folder: Product Attributes
+    filter_empty: "yes"
+    levels:
+      - unique_name: Product Category
+      - unique_name: Product Class
+      - unique_name: Product
+        secondary_attributes:
+          - unique_name: Item ID
+            label: Item ID
+            description: Durable business key of the product. Stable across item versions.
+            dataset: item
+            folder: Product Attributes
+            key_columns:
+              - i_item_id
+            name_column: i_item_id
+            # Keeps a high-cardinality attribute out of aggregate tables.
+            exclude_from_dim_agg: true
+            exclude_from_fact_agg: true
+          - unique_name: Brand
+            label: Brand
+            description: Product brand, keyed by brand id and labeled by brand name.
+            dataset: item
+            folder: Product Attributes
+            key_columns:
+              - i_brand_id
+            name_column: i_brand
+            sort_column: i_brand
+            contains_unique_names: false  # two brand ids can share a name
+
+level_attributes:
+  - unique_name: Product Category
+    label: Product Category
+    description: Top merchandising grouping of products.
+    dataset: item
+    key_columns:
+      - i_category
+    name_column: i_category
+  - unique_name: Product Class
+    label: Product Class
+    description: Merchandising class within a category.
+    dataset: item
+    # Compound key: a class name is unique only within its category.
+    key_columns:
+      - i_category
+      - i_class
+    name_column: i_class
+  - unique_name: Product
+    label: Product
+    description: Product version leaf. One member per item version.
+    dataset: item
+    is_unique_key: true
+    key_columns:
+      - i_item_sk
+    name_column: i_product_name
+    # Fact rows with no matching product show under this name instead of being dropped. Items whose
+    # i_product_name is NULL also show this name, each still under its own Item ID.
+    custom_empty_member:
+      key:
+        - "0"
+      name: Unknown Product
+      sort_name: zzz Unknown Product

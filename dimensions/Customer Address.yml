@@ -1,0 +1,58 @@
+unique_name: Customer Address
+object_type: dimension
+label: Customer Address
+description: Customer address geography with country, state, county, and city rollups.
+
+hierarchies:
+  - unique_name: Address Hierarchy
+    label: Address Hierarchy
+    description: Geographic drill path down to the individual address.
+    folder: Address Attributes
+    filter_empty: "yes"
+    levels:
+      - unique_name: Country
+      - unique_name: State
+      - unique_name: County
+      - unique_name: City
+      - unique_name: Address
+
+# Each key includes its ancestors' keys, so Springfield, IL and Springfield, MO stay separate members.
+level_attributes:
+  - unique_name: Country
+    label: Country
+    dataset: customer_address
+    key_columns:
+      - Address Country
+    name_column: Address Country
+  - unique_name: State
+    label: State
+    dataset: customer_address
+    key_columns:
+      - Address Country
+      - ca_state
+    name_column: ca_state
+  - unique_name: County
+    label: County
+    dataset: customer_address
+    key_columns:
+      - Address Country
+      - ca_state
+      - ca_county
+    name_column: ca_county
+  - unique_name: City
+    label: City
+    dataset: customer_address
+    key_columns:
+      - Address Country
+      - ca_state
+      - ca_county
+      - ca_city
+    name_column: ca_city
+  - unique_name: Address
+    label: Address
+    description: Individual address leaf.
+    dataset: customer_address
+    is_unique_key: true
+    key_columns:
+      - ca_address_sk
+    name_column: ca_address_id

@@ -1,0 +1,22 @@
+unique_name: store_returns
+object_type: dataset
+label: store_returns
+description: Store merchandise returns at the return-line grain. One row per item returned on a ticket.
+connection_id: Connection - TPCDS
+table: store_returns
+
+columns:
+  - name: sr_returned_date_sk
+    data_type: long
+  - name: sr_item_sk
+    data_type: long
+  - name: sr_customer_sk
+    data_type: long
+  - name: sr_store_sk
+    data_type: long
+  - name: sr_reason_sk
+    data_type: long
+  - name: sr_ticket_number
+    data_type: long
+  - name: sr_return_amt
+    data_type: "decimal(7,2)"

@@ -1,0 +1,27 @@
+unique_name: customer_address
+object_type: dataset
+label: customer_address
+connection_id: Connection - TPCDS
+table: customer_address
+
+columns:
+  - name: ca_address_sk
+    data_type: int
+  - name: ca_address_id
+    data_type: string
+  - name: ca_country
+    data_type: string
+  # Some addresses have a state but no country. Every address with a state is in the US, so fill the country
+  # in; otherwise each state appears twice, once per country value.
+  - name: Address Country
+    data_type: string
+    sql: "CASE WHEN ca_country IS NULL AND ca_state IS NOT NULL THEN 'United States' ELSE COALESCE(ca_country, 'Unknown') END"
+    dialects:
+      - dialect: Snowflake
+        sql: "CASE WHEN \"ca_country\" IS NULL AND \"ca_state\" IS NOT NULL THEN 'United States' ELSE COALESCE(\"ca_country\", 'Unknown') END"
+  - name: ca_state
+    data_type: string
+  - name: ca_county
+    data_type: string
+  - name: ca_city
+    data_type: string

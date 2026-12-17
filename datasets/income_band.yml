@@ -1,0 +1,22 @@
+unique_name: income_band
+object_type: dataset
+label: income_band
+description: Household income bands. Static reference table.
+connection_id: Connection - TPCDS
+table: income_band
+# Only for tables that never change: incremental aggregate builds skip checking them.
+immutable: true
+
+columns:
+  - name: ib_income_band_sk
+    data_type: "decimal(38,0)"
+  - name: ib_lower_bound
+    data_type: "decimal(38,0)"
+  - name: ib_upper_bound
+    data_type: "decimal(38,0)"
+  - name: income_band_label
+    data_type: string
+    sql: "'$' || ib_lower_bound || ' - $' || ib_upper_bound"
+    dialects:
+      - dialect: Snowflake
+        sql: "'$' || \"ib_lower_bound\" || ' - $' || \"ib_upper_bound\""

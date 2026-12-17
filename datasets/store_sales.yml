@@ -1,0 +1,24 @@
+unique_name: store_sales
+object_type: dataset
+label: store_sales
+description: Store channel sales at the ticket line grain. One row per item sold on a register ticket.
+connection_id: Connection - TPCDS
+table: store_sales
+
+columns:
+  - name: ss_sold_date_sk
+    data_type: long
+  - name: ss_item_sk
+    data_type: long
+  - name: ss_customer_sk
+    data_type: long
+  - name: ss_store_sk
+    data_type: long
+  - name: ss_ticket_number
+    data_type: long
+  - name: ss_quantity
+    data_type: long
+  - name: ss_ext_sales_price
+    data_type: "decimal(7,2)"
+  - name: ss_net_profit
+    data_type: "decimal(7,2)"

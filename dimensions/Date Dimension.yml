@@ -1,0 +1,90 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date Dimension
+description: Retail calendar by year, quarter, month, and day. One member per day.
+# A time dimension needs a time_unit on every level attribute.
+type: time
+
+# Calculation group: the user picks a member and it applies to every metric in the query.
+# `template` supplies the MDX. Use members with metrics, not with calcs: "Year to Date" on the
+# Store Sales YTD calc fails to plan.
+calculation_groups:
+  - unique_name: Date Time Calculations
+    label: Date Time Calculations
+    description: Standard time-intelligence calculations over the Date Dimension.
+    folder: Date Attributes
+    precedence: 100
+    calculated_members:
+      - unique_name: Current
+        description: The measure's value for the current dimension members in the query.
+        template: Current
+        use_input_metric_format: true
+      - unique_name: Year to Date
+        description: Year-to-date aggregation of the queried measure.
+        template: Year to Date
+        use_input_metric_format: true
+      - unique_name: Last Year
+        description: The measure's value one year prior.
+        template: Last Year
+        use_input_metric_format: true
+
+hierarchies:
+  - unique_name: Date Month Hierarchy
+    label: Date Month Hierarchy
+    description: Calendar rollup by year, quarter, month, and day.
+    folder: Date Attributes
+    filter_empty: "yes"
+    levels:
+      - unique_name: Calendar Year
+      - unique_name: Calendar Quarter
+      - unique_name: Calendar Month
+      - unique_name: Calendar Day
+        secondary_attributes:
+          - unique_name: Day Name
+            label: Day Name
+            description: Name of the day of the week.
+            dataset: date_dim
+            folder: Date Attributes
+            key_columns:
+              - d_day_name
+            name_column: d_day_name
+            sort_column: d_dow  # sorts by weekday number, not alphabetically
+
+level_attributes:
+  - unique_name: Calendar Year
+    label: Calendar Year
+    description: Calendar year.
+    dataset: date_dim
+    key_columns:
+      - d_year
+    name_column: d_year
+    time_unit: year
+  - unique_name: Calendar Quarter
+    label: Calendar Quarter
+    description: Calendar quarter, keyed by the first day of the quarter.
+    dataset: date_dim
+    key_columns:
+      - year_quarter
+    name_column: year_quarter
+    sort_column: year_quarter
+    time_unit: quarter
+  - unique_name: Calendar Month
+    label: Calendar Month
+    description: Calendar month, keyed by the first day of the month.
+    dataset: date_dim
+    key_columns:
+      - year_month
+    name_column: Month Name
+    sort_column: year_month
+    time_unit: month
+  # unique_name and label differ here on purpose. Query names and MDX use the unique_name: with
+  # role_play "Sold {0}" this level is [Sold Calendar Day]. [Sold Date] validates, then fails to deploy.
+  - unique_name: Calendar Day
+    label: Date
+    description: Calendar day. Leaf of the month drill path.
+    dataset: date_dim
+    is_unique_key: true
+    key_columns:
+      - d_date_sk
+    name_column: d_date
+    time_unit: day

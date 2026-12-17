@@ -1,0 +1,16 @@
+unique_name: Store Security
+object_type: row_security
+label: Store Security
+description: Restricts store-level fact rows to the stores each group is entitled to see.
+# Filters fact rows to the store_sk values listed for the user's groups (id_type: user matches logins
+# instead). Takes effect only on facts the model joins to it.
+dataset: security_users
+filter_key_column: store_sk
+ids_column: group_name
+id_type: group
+# `related` would not filter any query that includes a metric.
+scope: fact
+# `true` works with scope: fact. With scope: all it fails dimension-only SQL queries
+# (full model, State Security). Keep false.
+use_filter_key: false
+secure_totals: false

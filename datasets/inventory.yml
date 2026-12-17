@@ -1,0 +1,14 @@
+unique_name: inventory
+object_type: dataset
+label: inventory
+description: Weekly on-hand inventory snapshot. One row per item, warehouse, and snapshot date.
+connection_id: Connection - TPCDS
+table: inventory
+
+columns:
+  - name: inv_date_sk
+    data_type: long
+  - name: inv_item_sk
+    data_type: long
+  - name: inv_quantity_on_hand
+    data_type: long

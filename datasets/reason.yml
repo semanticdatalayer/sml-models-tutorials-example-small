@@ -1,0 +1,14 @@
+unique_name: reason
+object_type: dataset
+label: reason
+description: Reference table of return reasons.
+connection_id: Connection - TPCDS
+table: reason
+immutable: true
+# Two rows share the text "reason 31". The level keys on r_reason_sk, so they stay two members.
+
+columns:
+  - name: r_reason_sk
+    data_type: long
+  - name: r_reason_desc
+    data_type: string

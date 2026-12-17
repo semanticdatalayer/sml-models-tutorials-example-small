@@ -1,0 +1,153 @@
+unique_name: Retail Sales
+object_type: model
+label: Retail Sales
+description: Store channel retail activity. One row per ticket line in store_sales, per return line in store_returns, and per item snapshot in inventory. Principal dimensions are Date, Product, Customer, and Store.
+visible: true
+
+relationships:
+  # role_play prefixes every name in the dimension ("Sold Calendar Year"), so one Date Dimension
+  # serves several date columns.
+  - unique_name: store_sales_Date_Dimension_Sold
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_sold_date_sk
+    to:
+      dimension: Date Dimension
+      level: Calendar Day
+    role_play: "Sold {0}"
+  - unique_name: store_sales_Product
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_item_sk
+    to:
+      dimension: Product
+      level: Product
+  - unique_name: store_sales_Customer
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_customer_sk
+    to:
+      dimension: Customer Dimension
+      level: Customer
+  - unique_name: store_sales_Store
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_store_sk
+    to:
+      dimension: Store Dimension
+      level: Store
+  # Many-to-many: join_columns match the bridge level's key_columns in number and order.
+  - unique_name: store_sales_Return_Reasons_Bridge
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_ticket_number
+        - ss_item_sk
+    to:
+      dimension: Return Reasons Bridge
+      level: Return Line
+  # Row security: join every fact that has the secured key (see store_returns_Store_Security). A fact
+  # left out stays unfiltered, and ratios across facts are then wrong.
+  - unique_name: store_sales_Store_Security
+    from:
+      dataset: store_sales
+      join_columns:
+        - ss_store_sk
+    to:
+      row_security: Store Security
+  - unique_name: store_returns_Date_Dimension_Return
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_returned_date_sk
+    to:
+      dimension: Date Dimension
+      level: Calendar Day
+    role_play: "Return {0}"
+  - unique_name: store_returns_Product
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_item_sk
+    to:
+      dimension: Product
+      level: Product
+  - unique_name: store_returns_Customer
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_customer_sk
+    to:
+      dimension: Customer Dimension
+      level: Customer
+  - unique_name: store_returns_Store
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_store_sk
+    to:
+      dimension: Store Dimension
+      level: Store
+  - unique_name: store_returns_Return_Reason
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_reason_sk
+    to:
+      dimension: Return Reason
+      level: Return Reason
+  - unique_name: store_returns_Store_Security
+    from:
+      dataset: store_returns
+      join_columns:
+        - sr_store_sk
+    to:
+      row_security: Store Security
+  - unique_name: inventory_Date_Dimension_Inventory
+    from:
+      dataset: inventory
+      join_columns:
+        - inv_date_sk
+    to:
+      dimension: Date Dimension
+      level: Calendar Day
+    role_play: "Inventory {0}"
+  - unique_name: inventory_Product
+    from:
+      dataset: inventory
+      join_columns:
+        - inv_item_sk
+    to:
+      dimension: Product
+      level: Product
+
+# Only degenerate dimensions are listed here. Others attach through relationships.
+dimensions:
+  - Sales Ticket
+
+# Metrics and calculations are both listed here. One left out is not in the model.
+metrics:
+  - unique_name: Store Sales Amount
+    folder: Store Sales
+  - unique_name: Store Sales Quantity
+    folder: Store Sales
+  - unique_name: Store Net Profit
+    folder: Store Sales
+  - unique_name: Store Distinct Customers
+    folder: Store Sales
+  - unique_name: Return Amount
+    folder: Store Returns
+  - unique_name: Quantity On Hand EOP
+    folder: Inventory
+  - unique_name: Return Rate Pct
+    folder: Ratios and Time Calcs
+  - unique_name: Store Sales YTD
+    folder: Ratios and Time Calcs
+  - unique_name: Store Sales Prior Year
+    folder: Ratios and Time Calcs
+  - unique_name: Store Sales YoY Growth Pct
+    folder: Ratios and Time Calcs

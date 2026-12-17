@@ -1,0 +1,44 @@
+unique_name: Store Dimension
+object_type: dimension
+label: Store Dimension
+description: Physical retail stores, grouped by company.
+
+hierarchies:
+  - unique_name: Store Org Hierarchy
+    label: Store Org Hierarchy
+    description: Company and store organizational rollup.
+    folder: Store Attributes
+    filter_empty: "yes"
+    levels:
+      - unique_name: Company
+      - unique_name: Store
+        secondary_attributes:
+          - unique_name: Store ID
+            label: Store ID
+            description: Business key of the store.
+            dataset: store
+            folder: Store Attributes
+            key_columns:
+              - s_store_id
+            name_column: s_store_id
+
+level_attributes:
+  - unique_name: Company
+    label: Company
+    dataset: store
+    key_columns:
+      - s_company_id
+    name_column: s_company_name
+  - unique_name: Store
+    label: Store
+    description: Store leaf.
+    dataset: store
+    is_unique_key: true
+    key_columns:
+      - s_store_sk
+    name_column: s_store_name
+    custom_empty_member:
+      key:
+        - "0"
+      name: Unknown Store
+      sort_name: zzz Unknown Store

@@ -1,0 +1,17 @@
+unique_name: store
+object_type: dataset
+label: store
+connection_id: Connection - TPCDS
+table: store
+
+columns:
+  - name: s_store_sk
+    data_type: int
+  - name: s_store_id
+    data_type: string
+  - name: s_store_name
+    data_type: string
+  - name: s_company_id
+    data_type: int
+  - name: s_company_name
+    data_type: string
