@@ -3,6 +3,5 @@ object_type: catalog
 label: SML Example (Small)
 description: Compact TPC-DS retail catalog showing each common SML construct once. One model, Retail Sales, over store sales, store returns, and inventory.
 version: 1.8
-# Both false: the engine builds no speculative aggregates on its own.
 aggressive_agg_promotion: false
 build_speculative_aggs: false
