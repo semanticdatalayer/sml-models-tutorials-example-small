@@ -27,7 +27,7 @@ Comments in the files explain choices the YAML does not show.
 | Row security by group | `row_security/Store Security.yml` |
 | Fact joins, role play, row-security joins, metric folders | `models/Retail Sales.yml` |
 
-## Not here, see [`sml-models-tutorials-example-full`](https://github.com/semanticdatalayer/sml-models-tutorials-example-full)
+## Features not represented, but included in [SML Example (Full)](https://github.com/semanticdatalayer/sml-models-tutorials-example-full)
 
 - **Models:** composite model, hidden model, perspectives, drillthroughs, aggregates, partitions, `dataset_properties`
 - **Dimensions:** two hierarchies on one dimension, `default_member`, level aliases, metrics inside a dimension, `parallel_periods`, two-hop snowflake, slowly changing dimension pattern
